@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noah Masegosa Cáceres</title>
+<meta name="description" content="PhD researcher in AI at the University of Granada. LLM agents for safety-critical systems and how to explain what they do.">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --link: #0066cc;
+    --hairline: #d2d2d7;
+    --bar: rgb(255 255 255 / 0.72);
+    --todo: #fff0a0;
+    interpolate-size: allow-keywords;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --ink: #f5f5f7;
+      --muted: #a1a1a6;
+      --link: #2997ff;
+      --hairline: #38383a;
+      --bar: rgb(0 0 0 / 0.7);
+      --todo: #5a4d10;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    font-optical-sizing: auto;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration: none;
+  }
+  a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+  a:active { opacity: 0.6; }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Barra superior translúcida: el contenido pasa por debajo */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bar);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+  .topbar::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 100%;
+    height: 1px;
+    background: var(--hairline);
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .topbar.scrolled::after { opacity: 1; }
+  .topbar nav {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 3.25rem;
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: 3.5rem;
+    align-items: center;
+  }
+  .topbar ul {
+    grid-column: 2;
+    display: flex;
+    gap: 1.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    letter-spacing: -0.005em;
+  }
+  .topbar a { color: var(--muted); }
+  .topbar a:hover { color: var(--ink); text-decoration: none; }
+  .topbar a[aria-current="true"] { color: var(--ink); }
+
+  .page {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: 3.5rem;
+  }
+
+  /* Perfil: columna izquierda fija */
+  .profile {
+    position: sticky;
+    top: 5rem;
+    align-self: start;
+  }
+  .avatar {
+    display: block;
+    width: 152px;
+    height: 152px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.25rem;
+  }
+  .profile h1 {
+    font-size: 1.625rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.6rem;
+  }
+  .profile .position { margin: 0; font-weight: 500; }
+  .profile .affiliation { margin: 0 0 1rem; color: var(--muted); }
+  .profile .email { margin: 0 0 1rem; font-size: 0.9375rem; }
+  .profile ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9375rem;
+    line-height: 2;
+  }
+
+  main { max-width: 42rem; }
+  section { scroll-margin-top: 4.5rem; }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 3.25rem 0 1rem;
+  }
+  main > section:first-child h2 { margin-top: 0.4rem; }
+
+  p { margin: 0 0 0.9rem; }
+
+  .interests { margin: 0; padding-left: 1.2rem; }
+  .interests li { margin-bottom: 0.45rem; }
+
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li {
+    display: grid;
+    grid-template-columns: 5.25rem 1fr;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+  }
+  .news time {
+    align-self: start;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.08rem;
+  }
+
+  /* Trabajos de investigación */
+  .pubs { list-style: none; margin: 0; padding: 0; }
+  .pubs > li { display: flex; gap: 1.25rem; margin-bottom: 1.9rem; }
+  .pubs .thumb {
+    flex: 0 0 150px;
+    width: 150px;
+    height: 100px;
+    object-fit: contain;
+    background: var(--surface);
+    border-radius: 10px;
+  }
+  .pubs .title {
+    display: block;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    margin-bottom: 0.25rem;
+  }
+  .pubs .summary { display: block; margin-bottom: 0.35rem; }
+  .pubs .authors, .pubs .venue { display: block; font-size: 0.9375rem; }
+  .pubs .venue { color: var(--muted); }
+  .pubs .me { font-weight: 600; }
+  .extra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    margin-top: 0.3rem;
+    font-size: 0.9375rem;
+  }
+  .extra summary { cursor: pointer; color: var(--link); list-style: none; }
+  .extra summary::-webkit-details-marker { display: none; }
+  .extra details[open] { flex-basis: 100%; }
+  .extra pre {
+    font: 0.78rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: 0;
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    margin: 0.5rem 0 0;
+  }
+
+  /* Experiencia: lista agrupada con filas desplegables */
+  .jobs {
+    background: var(--surface);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .job + .job { border-top: 1px solid var(--hairline); }
+  .job summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr auto 1rem;
+    column-gap: 0.9rem;
+    align-items: center;
+    padding: 0.85rem 1.1rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .job summary::-webkit-details-marker { display: none; }
+  .job summary:active { background: rgb(127 127 127 / 0.12); }
+  .job .org { font-weight: 600; letter-spacing: -0.015em; }
+  .job .role { display: block; color: var(--muted); font-size: 0.9375rem; }
+  .job .dates {
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .job .chev {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(-45deg);
+    justify-self: center;
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .job[open] .chev { transform: rotate(45deg); }
+  .job ul {
+    margin: 0;
+    padding: 0 1.1rem 1rem 2.3rem;
+    font-size: 0.9375rem;
+  }
+  .job li { margin-bottom: 0.4rem; }
+  .job::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 400ms cubic-bezier(0.22, 1, 0.36, 1),
+                content-visibility 400ms allow-discrete;
+  }
+  .job[open]::details-content { block-size: auto; }
+
+  .code { list-style: none; margin: 0; padding: 0; }
+  .code li { margin-bottom: 1rem; }
+  .code .name { font-weight: 600; letter-spacing: -0.015em; }
+  .code .desc { display: block; color: var(--muted); font-size: 0.9375rem; }
+
+  footer {
+    margin-top: 3.5rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  @media (max-width: 760px) {
+    .topbar nav { grid-template-columns: 1fr; height: 2.9rem; }
+    .topbar ul { grid-column: 1; gap: 1.1rem; overflow-x: auto; }
+    .page { grid-template-columns: 1fr; row-gap: 2.25rem; padding-top: 1.75rem; }
+    .profile { position: static; }
+    .avatar { width: 112px; height: 112px; }
+    .profile h1 { font-size: 2rem; }
+    .profile ul { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+    .pubs > li { flex-direction: column; gap: 0.6rem; }
+    .pubs .thumb { width: 100%; max-width: 320px; height: 160px; }
+    .job summary { grid-template-columns: 1fr 1rem; }
+    .job .dates { grid-column: 1; grid-row: 2; }
+    .job .chev { grid-column: 2; grid-row: 1 / span 2; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .job::details-content, .job .chev, .topbar::after { transition: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .topbar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media (prefers-contrast: more) {
+    .topbar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid var(--ink); }
+    .jobs { border: 1px solid var(--ink); }
+  }
+
+  /* Huecos por rellenar. No publiques mientras quede alguno visible. */
+  mark.todo, [data-todo] {
+    background: var(--todo);
+    color: inherit;
+    padding: 0 0.15em;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#industry">Industry</a></li>
+      <li><a href="#code">Code</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="page">
+
+  <aside class="profile">
+    <img class="avatar" src="noah.jpg" alt="Noah Masegosa Cáceres" width="152" height="152" onerror="this.remove()">
+    <h1>Noah Masegosa Cáceres</h1>
+    <p class="position">PhD Researcher in AI</p>
+    <p class="affiliation">iPMLab, University of Granada</p>
+    <p class="email"><a href="mailto:noahmc@ugr.es">noahmc@ugr.es</a></p>
+    <ul>
+      <li><a href="https://scholar.google.com/citations?user=uCFrUCEAAAAJ">Google Scholar</a></li>
+      <li><a href="https://github.com/noah-es">GitHub</a></li>
+      <li><a href="https://orcid.org/0009-0000-0306-9976">ORCID</a></li>
+      <li><a href="https://www.linkedin.com/in/noah-masegosa/">LinkedIn</a></li>
+      <li><a href="https://medium.com/@maseolula">Medium</a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <section id="about">
+      <h2>About me</h2>
+      <p>I'm a PhD researcher in AI at the University of Granada, advised by Manuel Chiachío and Natalia Díaz-Rodríguez. I trained as a physicist, and before the PhD I worked in <a href="#industry">industry</a> at PwC and SIDN Digital Thinking and did research at the German Aerospace Center (DLR), building forecasting models, data pipelines and LLM agents that ran in production.</p>
+      <p>I build LLM agents for safety-critical systems and study how to explain what they do. My testbed is <a href="https://ifmif-dones.es/">IFMIF-DONES</a>, a particle accelerator for fusion materials research under construction in Granada, where I work on multi-agent systems that help operators plan and adjust tasks, with agent behavior constrained by Petri nets. I also lead the agentic layer of CogTwins, a cognitive digital twin for wind-farm operations developed with QuantIA.</p>
+    </section>
+
+    <section>
+      <h2>Research interests</h2>
+      <!-- Ajusta el primer punto a lo que estés haciendo de verdad en el servidor. -->
+      <ul class="interests">
+        <li><strong>Explainability of LLM agents:</strong> mechanistic interpretability on open-weight models to understand, and eventually monitor, the decisions agents make.</li>
+        <li><strong>Reliable multi-agent systems:</strong> behavioral guarantees with Petri nets, guardrails and human-in-the-loop control.</li>
+        <li><strong>Cognitive digital twins:</strong> agents that reason over operational data of critical facilities and infrastructure.</li>
+      </ul>
+    </section>
+
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li><time>Nov 2026</time><span>Submitted my first-author paper to <em>Engineering Applications of Artificial Intelligence</em>.</span></li>
+        <li><time>Sep 2026</time><span>Attended the INTELLIWIND training school on AI and uncertainty for wind energy (UCLM, Albacete).</span></li>
+        <li><time>May 2026</time><span>Our paper on agentic AI for climate-resilient building retrofit is out in <a href="https://doi.org/10.3390/technologies14060313"><em>Technologies</em></a>.</span></li>
+        <li><time>Jan 2026</time><span>Joined iPMLab at the University of Granada to work on agentic AI for IFMIF-DONES.</span></li>
+      </ul>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <!-- Miniaturas opcionales en images/ (unos 450x300 px). Si no existe la imagen, el hueco desaparece. -->
+      <ul class="pubs">
+        <!-- Cuando tengas el repo de interpretabilidad, va aquí, el primero: título, una frase (modelo, decisión, resultado) y [Code]. -->
+        <li>
+          <img class="thumb" src="images/cdto.png" alt="" onerror="this.remove()">
+          <div>
+            <span class="title">Agentic Cognitive Digital Twin Orchestrator for Natural-Language Interaction with Petri Net-based Maintenance Plans</span>
+            <span class="summary">LLM agents let operators query and change Petri net-based plans in natural language, and a validator rejects any change that breaks the plan's constraints.</span>
+            <span class="authors"><span class="me">Noah Masegosa Cáceres</span>, Manuel Chiachío, Masoud Haghbin, Natalia Díaz-Rodríguez</span>
+            <span class="venue">Under review at Engineering Applications of Artificial Intelligence, 2026</span>
+          </div>
+        </li>
+        <li>
+          <img class="thumb" src="images/retrofit.png" alt="" onerror="this.remove()">
+          <div>
+            <a class="title" href="https://doi.org/10.3390/technologies14060313">Agentic AI for Climate-Resilient Building Retrofit: A Multi-Hazard Optimization Framework</a>
+            <span class="summary">An agentic framework that combines climate vulnerability assessment and multi-objective optimization to pick retrofit strategies for building portfolios under a budget.</span>
+            <span class="authors">Giulia Pierotti, Manuel Chiachío, Masoud Haghbin, <span class="me">Noah Masegosa Cáceres</span>, Filippo Landi, Pietro Croce</span>
+            <span class="venue">Technologies 14(6), 313, 2026</span>
+            <div class="extra">
+              <a href="https://doi.org/10.3390/technologies14060313">[Paper]</a>
+              <details>
+                <summary>[BibTeX]</summary>
+<pre>@article{pierotti2026agentic,
+  title   = {Agentic AI for Climate-Resilient Building Retrofit:
+             A Multi-Hazard Optimization Framework},
+  author  = {Pierotti, Giulia and Chiach{\'i}o Ruano, Manuel and
+             Haghbin, Masoud and Masegosa C{\'a}ceres, Noah and
+             Landi, Filippo and Croce, Pietro},
+  journal = {Technologies},
+  volume  = {14},
+  number  = {6},
+  pages   = {313},
+  year    = {2026},
+  doi     = {10.3390/technologies14060313}
+}</pre>
+              </details>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="industry">
+      <h2>Industry experience</h2>
+      <div class="jobs">
+        <details class="job">
+          <summary>
+            <span><span class="org">QuantIA</span><span class="role">AI Research Engineer, joint R&amp;D project with the University of Granada</span></span>
+            <span class="dates">2026 to present</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul>
+            <li>Lead the agentic layer of CogTwins, an ontology-governed cognitive digital twin for wind-farm operations.</li>
+            <li>Multi-agent document ingestion: a routing orchestrator sends each document to a specialized agent that parses, chunks and stores it. LangGraph, FastAPI microservices, Docker and self-hosted LLMs.</li>
+            <li>Knowledge-graph construction guided by the project ontologies, and question answering over hybrid retrieval (graph, vector and keyword search on Neo4j, Qdrant and OpenSearch), with the evidence and reasoning trace behind each answer.</li>
+          </ul>
+        </details>
+        <details class="job">
+          <summary>
+            <span><span class="org">SIDN Digital Thinking</span><span class="role">Data &amp; AI Engineer</span></span>
+            <span class="dates">2025 to 2026</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul>
+            <li>Data pipelines on Google Cloud ingesting social media data, with scheduling and alerting (BigQuery, Cloud Functions).</li>
+            <li>LLM agents in production: a trend-reporting agent over X, YouTube and TikTok, and a LangGraph multi-agent tool that writes code documentation, shipped as a VS Code extension.</li>
+            <li>Document processing for PDFs and email, integrated with BigQuery, Cloud Storage and Adobe Experience Manager.</li>
+          </ul>
+        </details>
+        <details class="job">
+          <summary>
+            <span><span class="org">PwC</span><span class="role">Data Scientist</span></span>
+            <span class="dates">2024 to 2025</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul>
+            <li>Time-series demand forecasting for a healthcare client with Prophet and NeuralProphet, modeling seasonality, holidays and internal drivers.</li>
+            <li>Monte Carlo simulation of CO<sub>2</sub> price scenarios with geometric Brownian motion, including stress testing, for a trading use case (Python, NumPy, pandas).</li>
+          </ul>
+        </details>
+        <details class="job">
+          <summary>
+            <span><span class="org">German Aerospace Center (DLR)</span><span class="role">Deep Learning Research Intern</span></span>
+            <span class="dates">2024</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul>
+            <li>Deep learning models for solar energy forecasting, developed and fine-tuned in PyTorch and TensorFlow.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="code">
+      <h2>Code</h2>
+      <ul class="code">
+        <li>
+          <a class="name" href="https://github.com/noah-es/Galactic-Classification">Galactic-Classification</a>
+          <span class="desc">Transfer learning with MobileNetV2, EfficientNet and ConvNeXt to classify 14,034 SDSS galaxies as elliptical, spiral or lenticular. My MSc thesis.</span>
+        </li>
+        <li>
+          <a class="name" href="https://github.com/noah-es/FDTD_Implementation">FDTD_Implementation</a>
+          <span class="desc">One-dimensional finite-difference time-domain solver for electromagnetic waves hitting a barrier, with reflection and transmission. My BSc thesis in physics.</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Last updated December 2026.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Línea fina bajo la barra solo cuando hay contenido pasando por debajo
+  const bar = document.querySelector('.topbar');
+  const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 4);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Marca en la barra la sección que se está leyendo
+  const links = [...document.querySelectorAll('.topbar a')];
+  const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const seen = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.removeAttribute('aria-current'));
+        byId[e.target.id]?.setAttribute('aria-current', 'true');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(byId).forEach(id => {
+    const s = document.getElementById(id);
+    if (s) seen.observe(s);
+  });
+</script>
+</body>
+</html>
