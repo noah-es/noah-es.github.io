@@ -6,6 +6,8 @@
 <title>Noah Masegosa Cáceres</title>
 <meta name="description" content="PhD researcher in AI at the University of Granada. LLM agents for safety-critical systems and how to explain what they do.">
 <meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css">
 <style>
   :root {
     --bg: #ffffff;
@@ -129,7 +131,9 @@
     height: 152px;
     border-radius: 50%;
     object-fit: cover;
-    margin-bottom: 1.25rem;
+    margin: 6px 0 1.6rem 6px;
+    outline: 1px solid var(--ink);
+    outline-offset: 5px;
   }
   .profile h1 {
     font-size: 1.625rem;
@@ -146,8 +150,23 @@
     margin: 0;
     padding: 0;
     font-size: 0.9375rem;
-    line-height: 2;
+    line-height: 2.1;
   }
+  .profile .email a, .profile ul a {
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .profile .email a:hover, .profile ul a:hover { color: var(--link); text-decoration: none; }
+  .profile i {
+    width: 1.1rem;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--ink);
+    flex: none;
+  }
+  .profile a:hover i { color: var(--link); }
 
   main { max-width: 42rem; }
   section { scroll-margin-top: 4.5rem; }
@@ -360,7 +379,7 @@
     .topbar ul { grid-column: 1; gap: 1.1rem; overflow-x: auto; }
     .page { grid-template-columns: 1fr; row-gap: 2.25rem; padding-top: 1.75rem; }
     .profile { position: static; }
-    .avatar { width: 112px; height: 112px; }
+    .avatar { width: 112px; height: 112px; margin: 6px 0 1.4rem 6px; }
     .profile h1 { font-size: 2rem; }
     .profile ul { display: flex; flex-wrap: wrap; gap: 0 1rem; }
     .pubs > li { flex-direction: column; gap: 0.6rem; }
@@ -411,13 +430,13 @@
     <h1>Noah Masegosa Cáceres</h1>
     <p class="position">PhD Researcher in AI</p>
     <p class="affiliation">iPMLab, University of Granada</p>
-    <p class="email"><a href="mailto:noahmc@ugr.es">noahmc@ugr.es</a></p>
+    <p class="email"><a href="mailto:noahmc@ugr.es"><i class="fa-regular fa-envelope" aria-hidden="true"></i>noahmc@ugr.es</a></p>
     <ul>
-      <li><a href="https://scholar.google.com/citations?user=uCFrUCEAAAAJ">Google Scholar</a></li>
-      <li><a href="https://github.com/noah-es">GitHub</a></li>
-      <li><a href="https://orcid.org/0009-0000-0306-9976">ORCID</a></li>
-      <li><a href="https://www.linkedin.com/in/noah-masegosa/">LinkedIn</a></li>
-      <li><a href="https://medium.com/@maseolula">Medium</a></li>
+      <li><a href="https://scholar.google.com/citations?user=uCFrUCEAAAAJ"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a></li>
+      <li><a href="https://github.com/noah-es"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a></li>
+      <li><a href="https://orcid.org/0009-0000-0306-9976"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a></li>
+      <li><a href="https://www.linkedin.com/in/noah-masegosa/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+      <li><a href="https://medium.com/@maseolula"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Medium</a></li>
     </ul>
   </aside>
 
