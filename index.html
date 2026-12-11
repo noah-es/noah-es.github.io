@@ -185,11 +185,11 @@
   .pubs { list-style: none; margin: 0; padding: 0; }
   .pubs > li { display: flex; gap: 1.25rem; margin-bottom: 1.9rem; }
   .pubs .thumb {
-    flex: 0 0 150px;
-    width: 150px;
-    height: 100px;
+    flex: 0 0 140px;
+    width: 140px;
+    height: 154px;
     object-fit: contain;
-    background: var(--surface);
+    background: #ffffff;
     border-radius: 10px;
   }
   .pubs .title {
@@ -242,6 +242,16 @@
   }
   .job summary::-webkit-details-marker { display: none; }
   .job summary:active { background: rgb(127 127 127 / 0.12); }
+  .job .who { display: flex; align-items: center; gap: 0.8rem; min-width: 0; }
+  .job .logo {
+    flex: none;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 0.55rem;
+    object-fit: contain;
+    background: #ffffff;
+    border: 1px solid var(--hairline);
+  }
   .job .org { font-weight: 600; letter-spacing: -0.015em; }
   .job .role { display: block; color: var(--muted); font-size: 0.9375rem; }
   .job .dates {
@@ -275,9 +285,18 @@
   .job[open]::details-content { block-size: auto; }
 
   .code { list-style: none; margin: 0; padding: 0; }
-  .code li { margin-bottom: 1rem; }
+  .code li { margin-bottom: 1.6rem; }
   .code .name { font-weight: 600; letter-spacing: -0.015em; }
   .code .desc { display: block; color: var(--muted); font-size: 0.9375rem; }
+  .code .shot {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    margin-top: 0.6rem;
+    border-radius: 10px;
+    border: 1px solid var(--hairline);
+    background: #ffffff;
+  }
 
   footer {
     margin-top: 3.5rem;
@@ -294,7 +313,7 @@
     .profile h1 { font-size: 2rem; }
     .profile ul { display: flex; flex-wrap: wrap; gap: 0 1rem; }
     .pubs > li { flex-direction: column; gap: 0.6rem; }
-    .pubs .thumb { width: 100%; max-width: 320px; height: 160px; }
+    .pubs .thumb { width: 100%; max-width: 320px; height: 220px; }
     .job summary { grid-template-columns: 1fr 1rem; }
     .job .dates { grid-column: 1; grid-row: 2; }
     .job .chev { grid-column: 2; grid-row: 1 / span 2; }
@@ -380,20 +399,20 @@
 
     <section id="research">
       <h2>Research</h2>
-      <!-- Miniaturas opcionales en images/ (unos 450x300 px). Si no existe la imagen, el hueco desaparece. -->
+      <!-- Miniaturas opcionales en la raíz del repo (cdto.png, unos 300 px de ancho). Si no existe la imagen, el hueco desaparece. -->
       <ul class="pubs">
         <!-- Cuando tengas el repo de interpretabilidad, va aquí, el primero: título, una frase (modelo, decisión, resultado) y [Code]. -->
         <li>
-          <img class="thumb" src="images/cdto.png" alt="" onerror="this.remove()">
+          <img class="thumb" src="cdto.png" alt="" onerror="this.remove()">
           <div>
             <span class="title">Agentic Cognitive Digital Twin Orchestrator for Natural-Language Interaction with Petri Net-based Maintenance Plans</span>
-            <span class="summary">LLM agents let operators query and change Petri net-based plans in natural language, and a validator rejects any change that breaks the plan's constraints.</span>
+            <span class="summary">Operators edit Petri net-based plans in natural language: the LLM only proposes typed edits, a deterministic validator accepts or rejects them, and the net is regenerated from the updated plan.</span>
             <span class="authors"><span class="me">Noah Masegosa Cáceres</span>, Manuel Chiachío, Masoud Haghbin, Natalia Díaz-Rodríguez</span>
             <span class="venue">Under review at Engineering Applications of Artificial Intelligence, 2026</span>
           </div>
         </li>
         <li>
-          <img class="thumb" src="images/retrofit.png" alt="" onerror="this.remove()">
+          <a href="https://doi.org/10.3390/technologies14060313" tabindex="-1" aria-hidden="true"><img class="thumb" src="retrofit.png" alt="" onerror="this.parentElement.remove()"></a>
           <div>
             <a class="title" href="https://doi.org/10.3390/technologies14060313">Agentic AI for Climate-Resilient Building Retrofit: A Multi-Hazard Optimization Framework</a>
             <span class="summary">An agentic framework that combines climate vulnerability assessment and multi-objective optimization to pick retrofit strategies for building portfolios under a budget.</span>
@@ -428,7 +447,7 @@
       <div class="jobs">
         <details class="job">
           <summary>
-            <span><span class="org">QuantIA</span><span class="role">AI Research Engineer, joint R&amp;D project with the University of Granada</span></span>
+            <span class="who"><img class="logo" src="logo-quantia.png" alt="" onerror="this.remove()"><span><span class="org">QuantIA</span><span class="role">AI Research Engineer, joint R&amp;D project with the University of Granada</span></span></span>
             <span class="dates">2026 to present</span>
             <span class="chev" aria-hidden="true"></span>
           </summary>
@@ -440,7 +459,7 @@
         </details>
         <details class="job">
           <summary>
-            <span><span class="org">SIDN Digital Thinking</span><span class="role">Data &amp; AI Engineer</span></span>
+            <span class="who"><img class="logo" src="logo-sidn.png" alt="" onerror="this.remove()"><span><span class="org">SIDN Digital Thinking</span><span class="role">Data &amp; AI Engineer</span></span></span>
             <span class="dates">2025 to 2026</span>
             <span class="chev" aria-hidden="true"></span>
           </summary>
@@ -452,7 +471,7 @@
         </details>
         <details class="job">
           <summary>
-            <span><span class="org">PwC</span><span class="role">Data Scientist</span></span>
+            <span class="who"><img class="logo" src="logo-pwc.png" alt="" onerror="this.remove()"><span><span class="org">PwC</span><span class="role">Data Scientist</span></span></span>
             <span class="dates">2024 to 2025</span>
             <span class="chev" aria-hidden="true"></span>
           </summary>
@@ -463,7 +482,7 @@
         </details>
         <details class="job">
           <summary>
-            <span><span class="org">German Aerospace Center (DLR)</span><span class="role">Deep Learning Research Intern</span></span>
+            <span class="who"><img class="logo" src="logo-dlr.png" alt="" onerror="this.remove()"><span><span class="org">German Aerospace Center (DLR)</span><span class="role">Deep Learning Research Intern</span></span></span>
             <span class="dates">2024</span>
             <span class="chev" aria-hidden="true"></span>
           </summary>
@@ -479,11 +498,13 @@
       <ul class="code">
         <li>
           <a class="name" href="https://github.com/noah-es/Galactic-Classification">Galactic-Classification</a>
-          <span class="desc">Transfer learning with MobileNetV2, EfficientNet and ConvNeXt to classify 14,034 SDSS galaxies as elliptical, spiral or lenticular. My MSc thesis.</span>
+          <span class="desc">Transfer learning with MobileNetV2, EfficientNet and ConvNeXt to classify 14,034 SDSS galaxies as elliptical, lenticular or spiral. My MSc thesis.</span>
+          <img class="shot" src="galaxy.png" alt="Example SDSS galaxies: elliptical, lenticular and spiral" onerror="this.remove()">
         </li>
         <li>
           <a class="name" href="https://github.com/noah-es/FDTD_Implementation">FDTD_Implementation</a>
           <span class="desc">One-dimensional finite-difference time-domain solver for electromagnetic waves hitting a barrier, with reflection and transmission. My BSc thesis in physics.</span>
+          <video class="shot" src="fdtd.mp4" poster="fdtd-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="FDTD simulation: an electromagnetic wave hits a barrier and is mostly reflected"></video>
         </li>
       </ul>
     </section>
@@ -496,6 +517,11 @@
 </div>
 
 <script>
+  // Con "reducir movimiento" activado, los vídeos no se reproducen solos
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  }
+
   // Línea fina bajo la barra solo cuando hay contenido pasando por debajo
   const bar = document.querySelector('.topbar');
   const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 4);
