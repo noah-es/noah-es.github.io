@@ -223,6 +223,52 @@
     margin: 0.5rem 0 0;
   }
 
+  /* Bloque de experiencia entero, plegable */
+  .block > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3.25rem 0 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .block > summary::-webkit-details-marker { display: none; }
+  .block > summary h2 { margin: 0; }
+  .block > summary:active h2 { opacity: 0.6; }
+  .block .peek {
+    display: flex;
+    gap: 0.4rem;
+    margin-left: auto;
+  }
+  .block .peek img {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 0.4rem;
+    background: #ffffff;
+    border: 1px solid var(--hairline);
+    object-fit: contain;
+  }
+  .block[open] .peek { display: none; }
+  .block[open] > summary .chev { transform: rotate(45deg); margin-left: auto; }
+  .block > summary .chev {
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(-45deg);
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .block[open] > summary { margin-bottom: 1rem; }
+  .block::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 400ms cubic-bezier(0.22, 1, 0.36, 1),
+                content-visibility 400ms allow-discrete;
+  }
+  .block[open]::details-content { block-size: auto; }
+
   /* Experiencia: lista agrupada con filas desplegables */
   .jobs {
     background: var(--surface);
@@ -325,7 +371,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .job::details-content, .job .chev, .topbar::after { transition: none; }
+    .job::details-content, .job .chev, .topbar::after,
+    .block::details-content, .block > summary .chev { transition: none; }
   }
   @media (prefers-reduced-transparency: reduce) {
     .topbar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -448,7 +495,17 @@
     </section>
 
     <section id="industry">
-      <h2>Industry experience</h2>
+      <details class="block">
+        <summary>
+          <h2>Industry experience</h2>
+          <span class="peek" aria-hidden="true">
+            <img src="logo-quantia.png" alt="" onerror="this.remove()">
+            <img src="logo-sidn.png" alt="" onerror="this.remove()">
+            <img src="logo-pwc.png" alt="" onerror="this.remove()">
+            <img src="logo-dlr.png" alt="" onerror="this.remove()">
+          </span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
       <div class="jobs">
         <details class="job">
           <summary>
@@ -461,7 +518,6 @@
             <li>Multi-agent document ingestion: a routing orchestrator sends each document to a specialized agent that parses, chunks and stores it. LangGraph, FastAPI microservices, Docker and self-hosted LLMs.</li>
             <li>Knowledge-graph construction guided by the project ontologies, and question answering over hybrid retrieval (graph, vector and keyword search on Neo4j, Qdrant and OpenSearch), with the evidence and reasoning trace behind each answer.</li>
           </ul>
-          <p class="site"><a href="https://quantia.es/">quantia.es</a></p>
         </details>
         <details class="job">
           <summary>
@@ -499,6 +555,7 @@
           <p class="site"><a href="https://www.dlr.de/en">dlr.de</a></p>
         </details>
       </div>
+      </details>
     </section>
 
     <section id="code">
@@ -511,8 +568,8 @@
         </li>
         <li>
           <a class="name" href="https://github.com/noah-es/FDTD_Implementation">FDTD_Implementation</a>
-          <span class="desc">One-dimensional finite-difference time-domain solver for electromagnetic waves hitting a barrier, with reflection and transmission. My BSc thesis in physics.</span>
-          <video class="shot" src="fdtd.mp4" poster="fdtd-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="FDTD simulation: an electromagnetic wave hits a barrier and is mostly reflected"></video>
+          <span class="desc">One-dimensional finite-difference time-domain solver: an electromagnetic wave hits a lossy dielectric wall, with reflection and transmission. My BSc thesis in physics.</span>
+          <video class="shot" src="fdtd.mp4" poster="fdtd-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="FDTD simulation: an electromagnetic wave hits a lossy wall; part of it reflects and part gets through, weakened"></video>
         </li>
       </ul>
     </section>
@@ -529,6 +586,12 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
   }
+
+  // Cualquier enlace a #industry abre el bloque de experiencia
+  const industry = document.querySelector('#industry .block');
+  const openIndustry = () => { if (industry) industry.open = true; };
+  document.querySelectorAll('a[href="#industry"]').forEach(a => a.addEventListener('click', openIndustry));
+  if (location.hash === '#industry') openIndustry();
 
   // Línea fina bajo la barra solo cuando hay contenido pasando por debajo
   const bar = document.querySelector('.topbar');
