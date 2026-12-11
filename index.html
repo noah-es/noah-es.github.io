@@ -272,7 +272,12 @@
   .job[open] .chev { transform: rotate(45deg); }
   .job ul {
     margin: 0;
-    padding: 0 1.1rem 1rem 2.3rem;
+    padding: 0 1.1rem 0.5rem 4rem;
+    font-size: 0.9375rem;
+  }
+  .job ul:last-child { padding-bottom: 1rem; }
+  .job .site {
+    margin: 0 1.1rem 1rem 4rem;
     font-size: 0.9375rem;
   }
   .job li { margin-bottom: 0.4rem; }
@@ -315,7 +320,7 @@
     .pubs > li { flex-direction: column; gap: 0.6rem; }
     .pubs .thumb { width: 100%; max-width: 320px; height: 220px; }
     .job summary { grid-template-columns: 1fr 1rem; }
-    .job .dates { grid-column: 1; grid-row: 2; }
+    .job .dates { grid-column: 1; grid-row: 2; padding-left: 2.9rem; }
     .job .chev { grid-column: 2; grid-row: 1 / span 2; }
   }
 
@@ -456,6 +461,7 @@
             <li>Multi-agent document ingestion: a routing orchestrator sends each document to a specialized agent that parses, chunks and stores it. LangGraph, FastAPI microservices, Docker and self-hosted LLMs.</li>
             <li>Knowledge-graph construction guided by the project ontologies, and question answering over hybrid retrieval (graph, vector and keyword search on Neo4j, Qdrant and OpenSearch), with the evidence and reasoning trace behind each answer.</li>
           </ul>
+          <p class="site"><a href="https://quantia.es/">quantia.es</a></p>
         </details>
         <details class="job">
           <summary>
@@ -479,6 +485,7 @@
             <li>Time-series demand forecasting for a healthcare client with Prophet and NeuralProphet, modeling seasonality, holidays and internal drivers.</li>
             <li>Monte Carlo simulation of CO<sub>2</sub> price scenarios with geometric Brownian motion, including stress testing, for a trading use case (Python, NumPy, pandas).</li>
           </ul>
+          <p class="site"><a href="https://www.pwc.es/">pwc.es</a></p>
         </details>
         <details class="job">
           <summary>
@@ -489,6 +496,7 @@
           <ul>
             <li>Deep learning models for solar energy forecasting, developed and fine-tuned in PyTorch and TensorFlow.</li>
           </ul>
+          <p class="site"><a href="https://www.dlr.de/en">dlr.de</a></p>
         </details>
       </div>
     </section>
