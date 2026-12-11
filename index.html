@@ -6,6 +6,12 @@
 <title>Noah Masegosa Cáceres</title>
 <meta name="description" content="PhD researcher in AI at the University of Granada. LLM agents for safety-critical systems and how to explain what they do.">
 <meta name="color-scheme" content="light dark">
+<script>
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css">
 <style>
@@ -20,8 +26,9 @@
     --todo: #fff0a0;
     interpolate-size: allow-keywords;
   }
+  :root[data-theme="light"] { color-scheme: light; }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --bg: #000000;
       --surface: #1c1c1e;
       --ink: #f5f5f7;
@@ -30,7 +37,19 @@
       --hairline: #38383a;
       --bar: rgb(0 0 0 / 0.7);
       --todo: #5a4d10;
+      color-scheme: dark;
     }
+  }
+  :root[data-theme="dark"] {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --ink: #f5f5f7;
+      --muted: #a1a1a6;
+      --link: #2997ff;
+      --hairline: #38383a;
+      --bar: rgb(0 0 0 / 0.7);
+      --todo: #5a4d10;
+      color-scheme: dark;
   }
 
   * { box-sizing: border-box; }
@@ -92,9 +111,33 @@
     padding: 0 1.5rem;
     height: 3.25rem;
     display: grid;
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: 14rem minmax(0, 1fr) auto;
     column-gap: 3.5rem;
     align-items: center;
+  }
+  .theme-toggle {
+    grid-column: 3;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .theme-toggle:hover { color: var(--ink); background: rgb(127 127 127 / 0.12); }
+  .theme-toggle:active { transform: scale(0.92); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .theme-toggle .fa-sun { display: none; }
+  :root[data-theme="dark"] .theme-toggle .fa-sun { display: inline-block; }
+  :root[data-theme="dark"] .theme-toggle .fa-moon { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .fa-sun { display: inline-block; }
+    :root:not([data-theme="light"]) .theme-toggle .fa-moon { display: none; }
   }
   .topbar ul {
     grid-column: 2;
@@ -375,7 +418,8 @@
   }
 
   @media (max-width: 760px) {
-    .topbar nav { grid-template-columns: 1fr; height: 2.9rem; }
+    .topbar nav { grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; height: 2.9rem; }
+    .theme-toggle { grid-column: 2; }
     .topbar ul { grid-column: 1; gap: 1.1rem; overflow-x: auto; }
     .page { grid-template-columns: 1fr; row-gap: 2.25rem; padding-top: 1.75rem; }
     .profile { position: static; }
@@ -420,6 +464,10 @@
       <li><a href="#industry">Industry</a></li>
       <li><a href="#code">Code</a></li>
     </ul>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      <i class="fa-solid fa-sun" aria-hidden="true"></i>
+    </button>
   </nav>
 </header>
 
@@ -606,6 +654,22 @@
     document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
   }
 
+  // Modo claro / oscuro: por defecto el del sistema; el botón lo fija y se recuerda
+  const toggle = document.querySelector('.theme-toggle');
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === 'dark'
+    : systemDark.matches;
+  const syncLabel = () => toggle.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  toggle.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncLabel();
+  });
+  systemDark.addEventListener('change', syncLabel);
+  syncLabel();
+
   // Cualquier enlace a #industry abre el bloque de experiencia
   const industry = document.querySelector('#industry .block');
   const openIndustry = () => { if (industry) industry.open = true; };
@@ -619,7 +683,7 @@
   onScroll();
 
   // Marca en la barra la sección que se está leyendo
-  const links = [...document.querySelectorAll('.topbar a')];
+  const links = [...document.querySelectorAll('.topbar ul a')];
   const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
   const seen = new IntersectionObserver(entries => {
     entries.forEach(e => {
